@@ -68,8 +68,6 @@
     }
   ],
   "connections": [
-    [ "esp:3V3", "bb:tp.1", "red", [ "h13.9", "v103.8" ] ],
-    [ "esp:GND.1", "bb:tn.1", "black", [ "h23.5", "v123.3" ] ],
     [ "esp:D21", "bb:6b.f", "green", [ "h42.7", "v283.1", "h-70" ] ],
     [ "oled:SDA", "bb:6b.j", "green", [] ],
     [ "esp:D22", "bb:5b.f", "blue", [ "h33.1", "v292.8", "h-70" ] ],
@@ -111,7 +109,9 @@
     [ "driver:1B", "motor:B-", "green", [] ],
     [ "driver:1A", "motor:B+", "green", [] ],
     [ "driver:2A", "motor:A+", "blue", [] ],
-    [ "driver:2B", "motor:A-", "blue", [] ]
+    [ "driver:2B", "motor:A-", "blue", [] ],
+    [ "esp:3V3", "bb:bp.5", "red", [ "v0" ] ],
+    [ "esp:GND.1", "bb:bn.5", "black", [ "h13.9", "v297.3" ] ]
   ],
   "dependencies": {}
 }

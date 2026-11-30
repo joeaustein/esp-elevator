@@ -1,2 +1,32 @@
 Prompt 01:
 
+Vamos iniciar o desenvolvimento de um projeto de sistemas
+embarcados e internet das coisas.
+
+O trabalho consiste em construir um elevador funcional, conforme
+descrito em "Trab2-espec.txt".
+
+Analise toda a especificação do trabalho contida nesse arquivo 
+para então montarmos uma primeira versão desse projeto no simulador
+de esp32 do Wokwi.
+
+A estrutura do elevador faremos a parte e deverá se encaixar com
+o motor do projeto posteriormente, onde realizaremos ajustes conforme necessidade.
+
+Para o motor, gere os arquivos diagram.json e sketch.ino deste projeto para
+que possamos importar no simulador de esp32 (wokwi) e entender a montagem, para
+depois replicar para o equipamento fisico real.
+
+Monte esses dois arquivos da forma mais simples e correta possivel,
+implementando apenas o necessário.
+
+Observação: O arquivo "Trab3-espec.txt" descreve um complemento desse projeto,
+que consiste em criar um app para controlar e monitorar o elevador. Não faremos 
+ele nesse primeiro momento, mas considere essa necessidade futura para 
+ja criar o projeto do trabalho 2 pensando no trabalho 3, de forma a deixar
+tudo preparado para a implementação desse aplicativo posteriormente.
+
+Antes de iniciar o desenvolvimento, crie um arquivo Roadmap.md, que contenha
+todos os passos e descrições de cada uma das etapas que devo seguir para implementar
+esse projeto, visando entregar apenas o necessario, da forma mais simples e 
+correta. Utilizarems esse roadmap como guia para as implementações. 

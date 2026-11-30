@@ -26,6 +26,6 @@
 - Inicie a simulação e pressione `Chamar 1` para confirmar a referência. Depois, use `Chamar 2` para subir e `Chamar 1` para descer. O monitor serial informa chamadas aceitas ou recusadas.
 - Ajuste no firmware `POSICAO_ANDAR_1`, `POSICAO_ANDAR_2`, `SENTIDO_SUBIDA` e `INTERVALO_PASSO_US` para a montagem real. As posições são contadas em passos completos, com MS1, MS2 e MS3 ligados ao GND; a diferença entre elas determina o percurso.
 - O motor só representa a tração: o Wokwi não movimenta uma cabine. Os valores de posição e velocidade são exemplos e não comprovam torque, frenagem, precisão ou segurança reais.
-- Na protoboard, os trilhos vermelho e azul distribuem respectivamente 3,3 V e GND da lógica. Confira a continuidade dos trilhos na protoboard real e a corrente admissível antes de passar os fios do motor por ela.
+- Na protoboard, os trilhos vermelho e azul distribuem respectivamente 3,3 V e GND da lógica. Confira a continuidade dos trilhos na protoboard real.
 - O A4988 é desabilitado quando parado, inclusive na inicialização com o resistor de pull-up em ENABLE: não há torque de retenção. Na montagem real, instale uma solução mecânica contra queda; não dependa do software.
 - Nunca alimente o motor pelo ESP32: o VMOT não é simulado nem alimentado no diagrama; no circuito real, use fonte externa compatível com o A4988 (8–35 V), capacitor junto ao VMOT, aterramento comum e ajuste de corrente. Mantenha o motor conectado antes de energizar o driver.

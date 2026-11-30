@@ -64,14 +64,10 @@
     [ "driver:MS2", "bb:bn.38", "black", [] ],
     [ "driver:MS3", "bb:bn.39", "black", [] ],
 
-    [ "driver:1B", "bb:50b.f", "green", [] ],
-    [ "motor:B-", "bb:50b.j", "green", [] ],
-    [ "driver:1A", "bb:52b.f", "green", [] ],
-    [ "motor:B+", "bb:52b.j", "green", [] ],
-    [ "driver:2A", "bb:54b.f", "blue", [] ],
-    [ "motor:A+", "bb:54b.j", "blue", [] ],
-    [ "driver:2B", "bb:56b.f", "blue", [] ],
-    [ "motor:A-", "bb:56b.j", "blue", [] ]
+    [ "driver:1B", "motor:B-", "green", [] ],
+    [ "driver:1A", "motor:B+", "green", [] ],
+    [ "driver:2A", "motor:A+", "blue", [] ],
+    [ "driver:2B", "motor:A-", "blue", [] ]
   ],
   "dependencies": {}
 }

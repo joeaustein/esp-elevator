@@ -12,22 +12,20 @@
    - Wokwi CLI 0.29.1 e compilador Zig (`ziglang` 0.17.1), usados na validação.
    - Acrescentar à lista eventuais dependências instaladas nas próximas etapas.
 
-   As cópias temporárias usadas nas validações anteriores já foram removidas. Antes de qualquer limpeza adicional, verificar o que ainda existe e evitar remover dependências ou caches compartilhados com outros projetos.
+   Algumas cópias temporárias usadas em validações anteriores já foram removidas. Antes de qualquer limpeza adicional, verificar o que ainda existe e evitar remover dependências ou caches compartilhados com outros projetos.
 
-## Posição e limites da solução proposta
+## Posição e limites da solução
 
 - Antes de ligar ou após reiniciar, posicionar manualmente a cabine no andar 1 e confirmar essa referência usando um dos botões existentes. O sistema não consegue verificar essa posição sozinho.
 - A contagem de passos estima a posição: perda de passos, deslizamento, variação no enrolamento do fio ou movimento da cabine com o motor desligado podem causar erro. O OLED e os LEDs refletem essa estimativa, não uma medição. A precisão e a confiabilidade exigidas pela especificação dependem de testes físicos.
 - A revisão identificou os sensores de andar como componentes adicionais, não exigidos expressamente. Os demais componentes do diagrama atendem aos requisitos ou dão suporte à montagem: a protoboard foi solicitada, e os resistores e a alimentação adequada são necessários ao circuito. Preservar a lógica simples de chamadas e a possibilidade de compartilhá-la com o futuro app.
 
-## Uso da simulação atual
+## Uso da simulação
 
 - Crie um projeto ESP32 no Wokwi, copie `diagram.json` e `sketch.ino` e adicione a biblioteca **U8g2** pelo Library Manager.
-- **Até a etapa 2 ser implementada**, o diagrama e o firmware ainda usam os sensores simulados; as instruções a seguir correspondem à versão atual.
-- Os interruptores `Sensor 1` e `Sensor 2` representam sensores acionados quando ligados à esquerda. Inicie com apenas o sensor do andar da cabine acionado. Durante uma viagem, desative o sensor de origem e acione o de destino; os botões `Chamar 1` e `Chamar 2` solicitam os andares.
-- Exemplo: começando no andar 1, clique em `Chamar 2`, mova `Sensor 1` para a direita e depois `Sensor 2` para a esquerda, antes do limite de 20 segundos. Para descer, inverta o procedimento. Não acione os dois sensores simultaneamente.
-- Se houver falha, o movimento fica bloqueado: corrija a causa, posicione a cabine em um andar, acione somente o sensor correspondente e reinicie o ESP32. O monitor serial informa chamadas aceitas ou recusadas e falhas.
-- O motor só representa a tração: o Wokwi não movimenta a cabine nem aciona os sensores automaticamente. Os valores de velocidade e tempo limite da versão atual são exemplos; não comprovam torque, frenagem, precisão ou segurança reais.
+- Inicie a simulação e pressione `Chamar 1` para confirmar a referência. Depois, use `Chamar 2` para subir e `Chamar 1` para descer. O monitor serial informa chamadas aceitas ou recusadas.
+- Ajuste no firmware `POSICAO_ANDAR_1`, `POSICAO_ANDAR_2`, `SENTIDO_SUBIDA` e `INTERVALO_PASSO_US` para a montagem real. As posições são contadas em passos completos, com MS1, MS2 e MS3 ligados ao GND; a diferença entre elas determina o percurso.
+- O motor só representa a tração: o Wokwi não movimenta uma cabine. Os valores de posição e velocidade são exemplos e não comprovam torque, frenagem, precisão ou segurança reais.
 - Na protoboard, os trilhos vermelho e azul distribuem respectivamente 3,3 V e GND da lógica. Confira a continuidade dos trilhos na protoboard real e a corrente admissível antes de passar os fios do motor por ela.
-- O A4988 é desabilitado quando parado ou em falha, inclusive na inicialização com o resistor de pull-up em ENABLE: não há torque de retenção. Na montagem real, instale uma solução mecânica contra queda; não dependa do software.
+- O A4988 é desabilitado quando parado, inclusive na inicialização com o resistor de pull-up em ENABLE: não há torque de retenção. Na montagem real, instale uma solução mecânica contra queda; não dependa do software.
 - Nunca alimente o motor pelo ESP32: o VMOT não é simulado nem alimentado no diagrama; no circuito real, use fonte externa compatível com o A4988 (8–35 V), capacitor junto ao VMOT, aterramento comum e ajuste de corrente. Mantenha o motor conectado antes de energizar o driver.

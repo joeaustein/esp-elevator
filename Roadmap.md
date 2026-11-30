@@ -18,6 +18,7 @@
 
 - Crie um projeto ESP32 no Wokwi, copie `diagram.json` e `sketch.ino` e adicione a biblioteca **U8g2** pelo Library Manager.
 - Os interruptores `Sensor 1` e `Sensor 2` representam sensores acionados quando ligados à esquerda. Inicie com apenas o sensor do andar da cabine acionado. Durante uma viagem, desative o sensor de origem e acione o de destino; os botões `Chamar 1` e `Chamar 2` solicitam os andares.
+- Exemplo: começando no andar 1, clique em `Chamar 2`, mova `Sensor 1` para a direita e depois `Sensor 2` para a esquerda, antes do limite de 20 segundos. Para descer, inverta o procedimento. Não acione os dois sensores simultaneamente.
 - Se houver falha, o movimento fica bloqueado: corrija a causa, posicione a cabine em um andar, acione somente o sensor correspondente e reinicie o ESP32. O monitor serial informa chamadas aceitas ou recusadas e falhas.
 - O motor só representa a tração: o Wokwi não movimenta a cabine nem aciona os sensores automaticamente. Os valores de velocidade e tempo limite são exemplos; não comprovam torque, frenagem, precisão ou segurança reais.
 - O A4988 é desabilitado quando parado ou em falha, inclusive na inicialização com o resistor de pull-up em ENABLE: não há torque de retenção. Na montagem real, instale uma solução mecânica contra queda; não dependa do software.

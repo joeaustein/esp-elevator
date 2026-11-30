@@ -132,7 +132,11 @@ void processarChamada(int andar, bool ocupadaNaPressao) {
   Serial.print(andar);
   Serial.print(": ");
   switch (resultado) {
-    case ACEITA: Serial.println("aceita"); break;
+    case ACEITA:
+      Serial.println("aceita");
+      Serial.print("Aguardando sensor do andar ");
+      Serial.println(destino);
+      break;
     case MESMO_ANDAR: Serial.println("ja esta no andar"); break;
     case OCUPADO: Serial.println("recusada: ocupado"); break;
     case INDISPONIVEL: Serial.println("recusada: posicao desconhecida ou falha"); break;
@@ -195,6 +199,9 @@ void loop() {
       Serial.println("Chegou ao andar");
       atualizarInterface();
     } else if (millis() - inicioViagem >= TEMPO_MAXIMO_MS) {
+      Serial.print("Sensor do andar ");
+      Serial.print(destino);
+      Serial.println(" nao detectado durante a viagem");
       registrarFalha("Tempo esgotado");
     } else if (micros() - ultimoPasso >= INTERVALO_PASSO_US) {
       ultimoPasso = micros();

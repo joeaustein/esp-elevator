@@ -1,0 +1,56 @@
+Trabalho 3:
+controle e
+monitoramento do
+elevador pelo celular
+O objetivo: app e ESP32 controlando o elevador do Trabalho 2
+Desenvolver o app de celular e adaptar o firmware do ESP32.
+Pelo app, o usuário chama um dos dois andares e acompanha a posição e o estado do elevador.
+O foco é a programação do app, a comunicação e a organização do software embarcado.
+35
+PONTOS
+3 a 4
+INTEGRANTES POR EQUIPE
+TRABALHO 3: CONTROLE E MONITORAMENTO DO
+ELEVADOR PELO CELULAR
+02 / 05
+Funcionamento esperado
+App ESP32 Elevador
+Chamada por andar
+Estado e atualizações
+Movimento
+Chamada local
+Botões físicos
+Ao conectar, o app mostra o estado atual do elevador. Há um comando de
+chamada para cada andar: o ESP32 valida, move e envia atualizações.
+Os botões físicos continuam funcionando, e o movimento acionado por eles
+aparece no celular.
+TRABALHO 3: CONTROLE E MONITORAMENTO DO
+ELEVADOR PELO CELULAR
+03 / 05
+Dez requisitos funcionais, RF01 a RF10
+CÓDIGO REQUISITO FUNCIONAL
+RF01 Conectar o app ao ESP32 por Wi-Fi.
+RF02 Permitir uma chamada para cada andar.
+RF03 Mostrar o andar atual quando o elevador estiver parado.
+RF04 Mostrar o destino em movimento (subindo ou descendo), sem indicar chegada antecipada.
+RF05 Atualizar o estado automaticamente.
+RF06 Informar se a chamada foi aceita ou recusada.
+RF07 Manter app, OLED e LEDs sincronizados.
+RF08 Refletir no app o movimento acionado pelos botões físicos.
+RF09 Informar a perda de conexão.
+RF10 Consultar o estado após a reconexão.
+TRABALHO 3: CONTROLE E MONITORAMENTO DO
+ELEVADOR PELO CELULAR
+04 / 05
+Regras de controle: o ESP32 decide e executa
+SITUAÇÃO REGRA DE CONTROLE
+Chamada ao andar atual Resposta informativa, sem movimento.
+Chamada durante deslocamento Recusada como ocupado, sem fila.
+Chamada local ou remota As duas usam a mesma lógica. Comandos inválidos não movem o
+elevador.
+Perda de conexão Não interrompe o controle local nem deixa o motor ligado.
+Reconexão O app não reenvia chamadas antigas.
+O app não controla o tempo do motor.
+TRABALHO 3: CONTROLE E MONITORAMENTO DO
+ELEVADOR PELO CELULAR
+05 / 05

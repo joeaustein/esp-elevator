@@ -1,0 +1,80 @@
+Elevador em Escala Reduzida
+Projeto prático de Sistemas Embarcados e IoT — arquitetura,
+construção e controle de um elevador funcional em escala reduzida,
+com estrutura física autossustentável, controle embarcado e
+interface de usuário.
+Requisitos do Projeto
+O projeto é dividido em requisitos estruturais, funcionais e de interface. Todos devem ser atendidos integralmente para
+garantia da pontuação completa.
+🏗️Estrutura Física
+Construída com qualquer material, deve
+ser autossustentável e conter 2 andares
+claramente definidos. Não pode cair ou
+deformar durante a apresentação.
+⚙️Movimentação
+O elevador pode ser chamado em cada um
+dos andares e deve se movimentar
+corretamente até o andar solicitado,
+respondendo de forma precisa e confiável
+ao comando do usuário.
+📦Carga Útil
+O sistema deve ser capaz de transportar
+peso equivalente a um boneco de Lego,
+demonstrando resistência mecânica e
+torque suficiente no sistema de tração.
+BONECO LEGO
+Boneco Lego
+Altura máxima de 8 cm
+Peso ao redor de 5g
+Interface e Indicação de Andares
+Além da movimentação, o elevador deve comunicar seu estado ao usuário por meio de dois mecanismos de feedback
+simultâneos, garantindo clareza sobre a posição atual da cabine.
+Display OLED
+O andar em que o elevador se encontra deve ser exibido em tempo
+real em um display OLED, atualizado a cada deslocamento da cabine.
+A informação deve ser legível e precisa.
+Indicação por LED
+Um LED dedicado a cada andar deve acender quando o elevador parar
+naquele nível. Apenas o LED do andar atual deve estar aceso, indicando
+visualmente a posição da cabine de forma instantânea.
+Os dois sistemas de indicação devem operar em sincronia —
+Display OLED e LED devem sempre concordar com o andar
+atual.
+Arquitetura do Sistema
+O projeto integra três camadas tecnológicas que devem funcionar de forma coesa: estrutura mecânica, eletrônica embarcada e software de
+controle.
+Mecânica
+Estrutura de 2 andares
+Sistema de tração (motor + correia ou fio)
+Suporte para carga (boneco Lego)
+Eletrônica
+Microcontrolador (ESP32)
+Driver de motor (ponte H)
+Botões de chamada por andar
+LEDs indicadores + Display OLED
+Software
+Lógica de controle de posição
+Sem necessidade de fila de chamadas dos
+andares *
+Controle de sentido do motor
+Atualização do display e LEDs
+*Considere que o elevador só é chamado quando já estiver parado em um andar
+Regras de Entrega e Avaliação
+A apresentação será realizada em sala de aula na data divulgada no portal. O projeto vale 35 pontos na média final e
+será avaliado em software, hardware e funcionamento. Atenção às regras abaixo — o não cumprimento implica
+penalidades severas.
+👥Equipe
+Trabalho realizado com grupos de 3 a 4 integrantes.
+🚫Sem correções ao vivo
+Não serão permitidas correções durante a apresentação. O
+protótipo deve estar funcional e finalizado antes de entrar em sala.
+📅Presença obrigatória
+Equipes que não comparecerem na data da apresentação
+receberão nota zero, sem possibilidade de reapresentação.
+🔍Originalidade
+Cópias não serão toleradas. O projeto deve ser desenvolvido
+integralmente pela equipe. Plágio resultará em desclassificação
+automática.
+Verifique antecipadamente o funcionamento completo do protótipo — hardware, software e estrutura — antes do dia da apresentação.
+Alguns Exemplos
+Alguns Exemplos

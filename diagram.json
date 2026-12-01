@@ -59,15 +59,17 @@
       "rotate": 90,
       "attrs": { "size": "17", "arrow": "orange", "display": "steps" }
     },
+    { "type": "wokwi-vcc", "id": "vmot", "top": -110, "left": 860, "attrs": {} },
     {
       "type": "wokwi-text",
       "id": "powerlabel",
-      "top": 440,
-      "left": 500,
-      "attrs": { "text": "VMOT: fonte externa no circuito real" }
+      "top": -140,
+      "left": 800,
+      "attrs": { "text": "Fonte motor: 4 pilhas AA = 6V (GND comum)" }
     }
   ],
   "connections": [
+    [ "vmot:VCC", "driver:VMOT", "red", [] ],
     [ "esp:D21", "bb:6b.f", "green", [ "h42.7", "v283.1", "h-70" ] ],
     [ "oled:SDA", "bb:6b.j", "green", [] ],
     [ "esp:D22", "bb:5b.f", "blue", [ "h33.1", "v292.8", "h-70" ] ],

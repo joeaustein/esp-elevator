@@ -29,4 +29,4 @@ tudo preparado para a implementação desse aplicativo posteriormente.
 Antes de iniciar o desenvolvimento, crie um arquivo Roadmap.md, que contenha
 todos os passos e descrições de cada uma das etapas que devo seguir para implementar
 esse projeto, visando entregar apenas o necessario, da forma mais simples e 
-correta. Utilizarems esse roadmap como guia para as implementações.  
+correta. Utilizarems esse roadmap como guia para as implementações.   

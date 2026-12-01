@@ -1,5 +1,11 @@
 #include <Wire.h>
 #include <U8g2lib.h>
+#include <WiFi.h>
+#include <WebServer.h>
+
+// Wi-Fi: no Wokwi use Wokwi-GUEST sem senha; no circuito real, a rede local.
+const char* WIFI_SSID = "Wokwi-GUEST";
+const char* WIFI_SENHA = "";
 
 const int BOTAO_1 = 25;
 const int BOTAO_2 = 26;
@@ -132,6 +138,37 @@ void processarChamada(int andar, bool ocupadaNaPressao, bool semReferenciaNaPres
   }
 }
 
+WebServer servidor(80);
+bool servidorIniciado = false;
+
+String estadoJson() {
+  const char* nome = estado == PARADO ? "PARADO" : estado == MOVENDO ? "MOVENDO" : "SEM_REFERENCIA";
+  return String("\"estado\":\"") + nome + "\",\"andar\":" + andarAtual + ",\"destino\":" + destino;
+}
+
+void responderEstado() {
+  servidor.send(200, "application/json", "{" + estadoJson() + "}");
+}
+
+void responderChamada() {
+  if (servidor.method() != HTTP_POST) {
+    servidor.send(405, "application/json", "{\"resultado\":\"INVALIDA\"," + estadoJson() + "}");
+    return;
+  }
+  int andar = servidor.hasArg("andar") ? servidor.arg("andar").toInt() : 0;
+  ResultadoChamada resultado = chamarAndar(andar);
+  const char* nome = resultado == ACEITA ? "ACEITA" :
+                     resultado == MESMO_ANDAR ? "MESMO_ANDAR" :
+                     resultado == OCUPADO ? "OCUPADO" :
+                     resultado == INDISPONIVEL ? "INDISPONIVEL" : "INVALIDA";
+  Serial.print("Chamada remota andar ");
+  Serial.print(andar);
+  Serial.print(": ");
+  Serial.println(nome);
+  servidor.send(resultado == INVALIDA ? 400 : 200, "application/json",
+                String("{\"resultado\":\"") + nome + "\"," + estadoJson() + "}");
+}
+
 void setup() {
   digitalWrite(MOTOR_ENABLE, HIGH);
   pinMode(MOTOR_ENABLE, OUTPUT);
@@ -147,9 +184,24 @@ void setup() {
   display.begin();
   atualizarInterface();
   Serial.println("Posicione a cabine no andar 1 e pressione Chamar 1");
+  servidor.on("/estado", HTTP_GET, responderEstado);
+  servidor.on("/chamar", responderChamada);
+  // Conexao assincrona: o controle local nao depende do Wi-Fi.
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_SENHA);
 }
 
 void loop() {
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!servidorIniciado) {
+      servidor.begin();
+      servidorIniciado = true;
+      Serial.print("Servidor HTTP em http://");
+      Serial.println(WiFi.localIP());
+    }
+    servidor.handleClient();
+  }
+
   bool chamada1 = botao1.pressionado();
   bool chamada2 = botao2.pressionado();
 

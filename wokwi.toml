@@ -2,4 +2,7 @@
 version = 1
 firmware = "build/Embarcados.ino.bin"
 elf = "build/Embarcados.ino.elf"
-forwardPorts = [ { remote = 80, local = 8180 } ]
+
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"

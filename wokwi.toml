@@ -1,5 +1,4 @@
 [wokwi]
 version = 1
-firmware = "build/sketch.bin"
-elf = "build/sketch.elf"
+firmware = "sketch.ino"
 forwardPorts = [ { remote = 80, local = 8180 } ]

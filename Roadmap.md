@@ -22,7 +22,7 @@
 
 ## Uso da simulação
 
-- Crie um projeto ESP32 no Wokwi, copie `diagram.json` e `sketch.ino` e adicione a biblioteca **U8g2** pelo Library Manager.
+- Crie um projeto ESP32 no Wokwi, copie `diagram.json` e `Embarcados.ino` e adicione a biblioteca **U8g2** pelo Library Manager.
 - Inicie a simulação e pressione `Chamar 1` para confirmar a referência. Depois, use `Chamar 2` para subir e `Chamar 1` para descer. O monitor serial informa chamadas aceitas ou recusadas.
 - Ajuste no firmware `POSICAO_ANDAR_1`, `POSICAO_ANDAR_2`, `SENTIDO_SUBIDA` e `INTERVALO_PASSO_US` para a montagem real. As posições são contadas em passos completos, com MS1, MS2 e MS3 ligados ao GND; a diferença entre elas determina o percurso.
 - O motor só representa a tração: o Wokwi não movimenta uma cabine. Os valores de posição e velocidade são exemplos e não comprovam torque, frenagem, precisão ou segurança reais.

@@ -1,4 +1,7 @@
 [wokwi]
 version = 1
-firmware = "sketch.ino"
-forwardPorts = [ { remote = 80, local = 8180 } ]
+firmware = "build/Embarcados.ino.bin"
+
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"

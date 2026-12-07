@@ -4,5 +4,5 @@ firmware = "build/Embarcados.ino.bin"
 elf = "build/Embarcados.ino.elf"
 
 [[net.forward]]
-from = "localhost:8180"
+from = "0.0.0.0:8180"
 to = "target:80"
